@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>🚀 DevStudy — Java & Spring 백엔드 학습 포털</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --java: #2563eb;
+      --java-soft: #eff6ff;
+      --java-border: #bfdbfe;
+      --spring: #059669;
+      --spring-soft: #ecfdf5;
+      --spring-border: #a7f3d0;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --nav-h: 60px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263248;
+      --java: #60a5fa;
+      --java-soft: rgba(59, 130, 246, 0.14);
+      --java-border: rgba(96, 165, 250, 0.35);
+      --spring: #34d399;
+      --spring-soft: rgba(16, 185, 129, 0.14);
+      --spring-border: rgba(52, 211, 153, 0.35);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* Global 2-Level Navigation Bar */
+    .gnb {
+      position: sticky;
+      top: 0;
+      height: var(--nav-h);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 200;
+    }
+    .gnb-inner {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .gnb-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .gnb-brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .gnb-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .gnb-item {
+      position: relative;
+    }
+    .gnb-trigger {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .gnb-trigger:hover, .gnb-item.open > .gnb-trigger {
+      background: var(--surface-2);
+    }
+    .gnb-caret {
+      font-size: 10px;
+      opacity: 0.7;
+      transition: transform 0.2s;
+    }
+    .gnb-item.open .gnb-caret { transform: rotate(180deg); }
+
+    /* 2nd-level Dropdown */
+    .gnb-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      z-index: 300;
+    }
+    /* Invisible hover bridge so moving mouse down doesn't close menu */
+    .gnb-dropdown::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 0;
+      right: 0;
+      height: 10px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .gnb-item:hover > .gnb-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .gnb-item:hover .gnb-caret { transform: rotate(180deg); }
+    }
+    .gnb-item.open > .gnb-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .gnb-sublink {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .gnb-sublink:hover { background: var(--surface-2); }
+    .gnb-sublink.disabled {
+      color: var(--text-muted);
+      opacity: 0.7;
+      cursor: pointer;
+    }
+    .gnb-subdesc {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .badge-live {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--spring-soft);
+      color: var(--spring);
+      border: 1px solid var(--spring-border);
+      flex-shrink: 0;
+    }
+    .badge-live.java {
+      background: var(--java-soft);
+      color: var(--java);
+      border-color: var(--java-border);
+    }
+    .badge-soon {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-btn:hover { background: var(--surface-2); }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #064e3b 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 32px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 4vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .roadmap-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .flow-step {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .flow-step.active {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #fff;
+    }
+    .flow-step.active-spring {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #fff;
+    }
+    .flow-arrow { color: #64748b; }
+
+    /* Track Sections */
+    .track { margin-bottom: 36px; }
+    .track-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .track-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .track-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .course-card.live:hover {
+      transform: translateY(-3px);
+      border-color: var(--java);
+    }
+    .course-card.live-spring:hover {
+      transform: translateY(-3px);
+      border-color: var(--spring);
+    }
+    .course-card.soon {
+      opacity: 0.72;
+      background: var(--surface-2);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .level-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--java-soft);
+      color: var(--java);
+    }
+    .level-pill.spring {
+      background: var(--spring-soft);
+      color: var(--spring);
+    }
+    .level-pill.muted {
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    .course-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .course-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Progress inside live cards */
+    .prog-wrap {
+      margin-bottom: 14px;
+    }
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .prog-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--java);
+      transition: width 0.3s ease;
+    }
+    .prog-fill.spring { background: var(--spring); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-java { background: var(--java); color: #fff; }
+    .btn-spring { background: var(--spring); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+      flex: 0.7;
+    }
+    .btn-disabled {
+      background: var(--border);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 500;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 520px) {
+      .gnb-brand span { display: none; }
+      .gnb-trigger { padding: 8px 9px; font-size: 14px; }
+      .hero { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="gnb" aria-label="주 메뉴">
+    <div class="gnb-inner">
+      <div class="gnb-left">
+        <a class="gnb-brand" href="https://juim21.github.io/">🚀 <span>DevStudy</span></a>
+        <ul class="gnb-menu">
+          <li class="gnb-item" data-dropdown>
+            <button type="button" class="gnb-trigger" onclick="toggleMenu(this)">
+              ☕ Java <span class="gnb-caret">▼</span>
+            </button>
+            <div class="gnb-dropdown">
+              <a class="gnb-sublink" href="https://juim21.github.io/java-oop-lecture/">
+                <div>기본편<span class="gnb-subdesc">클래스 · 메모리 · OOP · 다형성</span></div>
+                <span class="badge-live java">학습 가능</span>
+              </a>
+              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Java 중급편'); return false;">
+                <div>중급편<span class="gnb-subdesc">컬렉션 · 예외 · 제네릭 · 람다</span></div>
+                <span class="badge-soon">준비 중</span>
+              </a>
+              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Java 고급편'); return false;">
+                <div>고급편<span class="gnb-subdesc">멀티스레드 · 동시성 · I/O</span></div>
+                <span class="badge-soon">준비 중</span>
+              </a>
+            </div>
+          </li>
+          <li class="gnb-item" data-dropdown>
+            <button type="button" class="gnb-trigger" onclick="toggleMenu(this)">
+              🌱 Spring <span class="gnb-caret">▼</span>
+            </button>
+            <div class="gnb-dropdown">
+              <a class="gnb-sublink" href="https://juim21.github.io/spring-core-lecture/">
+                <div>기본편<span class="gnb-subdesc">IoC/DI · 싱글톤 · 스캔 · 스코프</span></div>
+                <span class="badge-live">학습 가능</span>
+              </a>
+              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Spring 중급편'); return false;">
+                <div>중급편<span class="gnb-subdesc">Spring MVC · JPA · 트랜잭션</span></div>
+                <span class="badge-soon">준비 중</span>
+              </a>
+              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Spring 고급편'); return false;">
+                <div>고급편<span class="gnb-subdesc">AOP · 캐시 · 성능 · 동시성</span></div>
+                <span class="badge-soon">준비 중</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="테마 전환">🌙</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">Java & Spring Backend Roadmap</span>
+      <h1>입문부터 실무 심화까지,<br/>나만의 백엔드 학습 포털</h1>
+      <p>상단 <strong>Java / Spring</strong> 메뉴에서 원하는 난이도(기본 · 중급 · 고급)로 바로 이동하세요. 핸드폰과 PC 모두 학습 진도가 자동으로 저장됩니다.</p>
+      <div class="roadmap-flow">
+        <span class="flow-step active">1. Java 기본 (OOP)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step active-spring">2. Spring 기본 (핵심 원리)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">3. 중급 (MVC · JPA)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">4. 실전 프로젝트</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">5. 고급 & 고도화</span>
+      </div>
+    </section>
+
+    <!-- Java Track -->
+    <section class="track">
+      <div class="track-header">
+        <h2 class="track-title">☕ Java 트랙</h2>
+        <span class="track-sub">탄탄한 객체 지향과 JVM 원리</span>
+      </div>
+      <div class="card-grid">
+        <article class="course-card live">
+          <div>
+            <div class="card-top">
+              <span class="level-pill">Java · 기본편</span>
+              <span class="badge-live java">11강 + 부록</span>
+            </div>
+            <h3>실전 자바 기본편 (OOP 완전 정복)</h3>
+            <p class="course-desc">클래스, 기본형·참조형, 생성자, 캡슐화, JVM 메모리와 static, final, 상속, 다형성과 OCP 설계까지 바로 실행 가능한 예제로 학습합니다.</p>
+            <div class="tag-row">
+              <span class="tag">참조값 &amp; GC</span>
+              <span class="tag">static &amp; final</span>
+              <span class="tag">상속 &amp; 다형성</span>
+              <span class="tag">인터페이스</span>
+            </div>
+          </div>
+          <div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>학습 진도</span><span id="javaProgText">0 / 13</span></div>
+              <div class="prog-track"><div class="prog-fill" id="javaProgBar"></div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-java" id="javaResumeBtn" href="https://juim21.github.io/java-oop-lecture/">학습 시작하기 →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card soon">
+          <div>
+            <div class="card-top">
+              <span class="level-pill muted">Java · 중급편</span>
+              <span class="badge-soon">준비 중</span>
+            </div>
+            <h3>실전 자바 중급편</h3>
+            <p class="course-desc">Object·불변 객체·String·Enum·날짜/시간·예외 처리·제네릭·컬렉션 프레임워크(List/Set/Map)와 람다·스트림을 다룹니다.</p>
+            <div class="tag-row">
+              <span class="tag">Enum &amp; 불변</span>
+              <span class="tag">예외 처리</span>
+              <span class="tag">제네릭</span>
+              <span class="tag">컬렉션</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-disabled" onclick="showSoon('Java 중급편')">곧 오픈 예정</button>
+          </div>
+        </article>
+
+        <article class="course-card soon">
+          <div>
+            <div class="card-top">
+              <span class="level-pill muted">Java · 고급편</span>
+              <span class="badge-soon">준비 중</span>
+            </div>
+            <h3>실전 자바 고급편</h3>
+            <p class="course-desc">멀티스레드, volatile과 메모리 가시성, synchronized/Lock, CAS, 동시성 컬렉션, 스레드 풀과 네트워크 I/O를 깊이 파고듭니다.</p>
+            <div class="tag-row">
+              <span class="tag">멀티스레드</span>
+              <span class="tag">동시성 &amp; Lock</span>
+              <span class="tag">Virtual Thread</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-disabled" onclick="showSoon('Java 고급편')">곧 오픈 예정</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Spring Track -->
+    <section class="track">
+      <div class="track-header">
+        <h2 class="track-title">🌱 Spring 트랙</h2>
+        <span class="track-sub">좋은 객체 지향 백엔드 아키텍처</span>
+      </div>
+      <div class="card-grid">
+        <article class="course-card live-spring">
+          <div>
+            <div class="card-top">
+              <span class="level-pill spring">Spring · 기본편</span>
+              <span class="badge-live">9강 + 부록</span>
+            </div>
+            <h3>스프링 핵심 원리 - 기본편</h3>
+            <p class="course-desc">BeanCafe 카페 주문 도메인으로 SOLID, IoC/DI, 스프링 컨테이너, 싱글톤·CGLIB, 컴포넌트 스캔, 생성자 주입, 빈 생명주기, 스코프·프록시까지 마스터합니다.</p>
+            <div class="tag-row">
+              <span class="tag">IoC / DI</span>
+              <span class="tag">싱글톤 &amp; CGLIB</span>
+              <span class="tag">생명주기</span>
+              <span class="tag">웹 스코프</span>
+            </div>
+          </div>
+          <div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>학습 진도</span><span id="springProgText">0 / 11</span></div>
+              <div class="prog-track"><div class="prog-fill spring" id="springProgBar"></div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-spring" id="springResumeBtn" href="https://juim21.github.io/spring-core-lecture/">학습 시작하기 →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card soon">
+          <div>
+            <div class="card-top">
+              <span class="level-pill muted">Spring · 중급편</span>
+              <span class="badge-soon">준비 중</span>
+            </div>
+            <h3>스프링 실전 중급 (MVC · JPA · DB)</h3>
+            <p class="course-desc">REST API 설계, 요청/응답 DTO, 검증과 예외 처리, Spring Data JPA 엔티티 설계, @Transactional과 실전 테스트로 프로젝트 직전 단계를 완성합니다.</p>
+            <div class="tag-row">
+              <span class="tag">Spring MVC</span>
+              <span class="tag">JPA &amp; DB</span>
+              <span class="tag">@Transactional</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-disabled" onclick="showSoon('Spring 중급편')">곧 오픈 예정</button>
+          </div>
+        </article>
+
+        <article class="course-card soon">
+          <div>
+            <div class="card-top">
+              <span class="level-pill muted">Spring · 고급편</span>
+              <span class="badge-soon">준비 중</span>
+            </div>
+            <h3>스프링 핵심 원리 고급 &amp; 성능</h3>
+            <p class="course-desc">ThreadLocal 로그 추적기, 동적 프록시, 스프링 AOP 내부 원리, Redis 캐싱, 분산 락과 대용량 트래픽 대응 전략을 학습합니다.</p>
+            <div class="tag-row">
+              <span class="tag">Spring AOP</span>
+              <span class="tag">Redis 캐시</span>
+              <span class="tag">동시성 제어</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-disabled" onclick="showSoon('Spring 고급편')">곧 오픈 예정</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      DevStudy Personal Backend Portal · Built with GitHub Pages
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const THEME_KEY = 'devstudy_theme';
+    let theme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, theme);
+      applyTheme();
+    }
+
+    function toggleMenu(btn) {
+      const item = btn.closest('[data-dropdown]');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('[data-dropdown].open').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-dropdown]')) {
+        document.querySelectorAll('[data-dropdown].open').forEach(el => el.classList.remove('open'));
+      }
+    });
+
+    let toastTimer;
+    function showSoon(name) {
+      const t = document.getElementById('toast');
+      t.textContent = '⏳ ' + name + '은(는) 준비 중입니다! 학습 시작할 때 요청해 주세요.';
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    // Sync real progress from same-origin lecture pages!
+    function loadProgress(storageKey, total, textId, barId, btnId, baseUrl) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (!saved) return;
+        const doneCount = Object.values(saved.done || {}).filter(Boolean).length;
+        document.getElementById(textId).textContent = doneCount + ' / ' + total + ' 완료';
+        document.getElementById(barId).style.width = Math.round((doneCount / total) * 100) + '%';
+        if (saved.chapter && saved.chapter !== 'intro') {
+          const btn = document.getElementById(btnId);
+          btn.href = baseUrl + '#' + saved.chapter;
+          btn.textContent = '이어서 학습하기 →';
+        }
+      } catch (e) {}
+    }
+
+    applyTheme();
+    loadProgress('java_oop_lecture_v1', 13, 'javaProgText', 'javaProgBar', 'javaResumeBtn', 'https://juim21.github.io/java-oop-lecture/');
+    loadProgress('spring_core_lecture_v1', 11, 'springProgText', 'springProgBar', 'springResumeBtn', 'https://juim21.github.io/spring-core-lecture/');
+  </script>
+</body>
+</html>
