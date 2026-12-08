@@ -524,9 +524,9 @@
                 <div>기본편<span class="gnb-subdesc">IoC/DI · 싱글톤 · 스캔 · 스코프</span></div>
                 <span class="badge-live">학습 가능</span>
               </a>
-              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Spring 중급편'); return false;">
+              <a class="gnb-sublink" href="https://juim21.github.io/spring-intermediate-lecture/">
                 <div>중급편<span class="gnb-subdesc">Spring MVC · JPA · 트랜잭션</span></div>
-                <span class="badge-soon">준비 중</span>
+                <span class="badge-live">학습 가능</span>
               </a>
               <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Spring 고급편'); return false;">
                 <div>고급편<span class="gnb-subdesc">AOP · 캐시 · 성능 · 동시성</span></div>
@@ -550,7 +550,7 @@
         <span class="flow-arrow">→</span>
         <span class="flow-step active-spring">2. Spring 기본 (핵심 원리)</span>
         <span class="flow-arrow">→</span>
-        <span class="flow-step">3. 중급 (MVC · JPA)</span>
+        <span class="flow-step active-spring">3. 중급 (MVC · JPA)</span>
         <span class="flow-arrow">→</span>
         <span class="flow-step">4. 실전 프로젝트</span>
         <span class="flow-arrow">→</span>
@@ -665,22 +665,29 @@
           </div>
         </article>
 
-        <article class="course-card soon">
+        <article class="course-card live-spring">
           <div>
             <div class="card-top">
-              <span class="level-pill muted">Spring · 중급편</span>
-              <span class="badge-soon">준비 중</span>
+              <span class="level-pill spring">Spring · 중급편</span>
+              <span class="badge-live">10강 + 부록</span>
             </div>
             <h3>스프링 실전 중급 (MVC · JPA · DB)</h3>
-            <p class="course-desc">REST API 설계, 요청/응답 DTO, 검증과 예외 처리, Spring Data JPA 엔티티 설계, @Transactional과 실전 테스트로 프로젝트 직전 단계를 완성합니다.</p>
+            <p class="course-desc">REST API 설계, 요청/응답 DTO, 검증과 예외 처리, 필터·MDC, Spring Data JPA, N+1 해결, @Transactional과 실전 테스트로 1차 프로젝트 직전 단계를 완성합니다.</p>
             <div class="tag-row">
               <span class="tag">Spring MVC</span>
-              <span class="tag">JPA &amp; DB</span>
+              <span class="tag">JPA &amp; N+1</span>
               <span class="tag">@Transactional</span>
+              <span class="tag">MockMvc</span>
             </div>
           </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-disabled" onclick="showSoon('Spring 중급편')">곧 오픈 예정</button>
+          <div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>학습 진도</span><span id="springMidProgText">0 / 12</span></div>
+              <div class="prog-track"><div class="prog-fill spring" id="springMidProgBar"></div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-spring" id="springMidResumeBtn" href="https://juim21.github.io/spring-intermediate-lecture/">학습 시작하기 →</a>
+            </div>
           </div>
         </article>
 
@@ -766,6 +773,7 @@
     applyTheme();
     loadProgress('java_oop_lecture_v1', 13, 'javaProgText', 'javaProgBar', 'javaResumeBtn', 'https://juim21.github.io/java-oop-lecture/');
     loadProgress('spring_core_lecture_v1', 11, 'springProgText', 'springProgBar', 'springResumeBtn', 'https://juim21.github.io/spring-core-lecture/');
+    loadProgress('spring_intermediate_lecture_v1', 12, 'springMidProgText', 'springMidProgBar', 'springMidResumeBtn', 'https://juim21.github.io/spring-intermediate-lecture/');
   </script>
 </body>
 </html>
