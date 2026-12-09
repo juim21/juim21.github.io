@@ -505,9 +505,9 @@
                 <div>기본편<span class="gnb-subdesc">클래스 · 메모리 · OOP · 다형성</span></div>
                 <span class="badge-live java">학습 가능</span>
               </a>
-              <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Java 중급편'); return false;">
+              <a class="gnb-sublink" href="https://juim21.github.io/java-intermediate-lecture/">
                 <div>중급편<span class="gnb-subdesc">컬렉션 · 예외 · 제네릭 · 람다</span></div>
-                <span class="badge-soon">준비 중</span>
+                <span class="badge-live java">학습 가능</span>
               </a>
               <a class="gnb-sublink disabled" href="#soon" onclick="showSoon('Java 고급편'); return false;">
                 <div>고급편<span class="gnb-subdesc">멀티스레드 · 동시성 · I/O</span></div>
@@ -591,23 +591,29 @@
           </div>
         </article>
 
-        <article class="course-card soon">
+        <article class="course-card live">
           <div>
             <div class="card-top">
-              <span class="level-pill muted">Java · 중급편</span>
-              <span class="badge-soon">준비 중</span>
+              <span class="level-pill">Java · 중급편</span>
+              <span class="badge-live java">11강 + 부록</span>
             </div>
             <h3>실전 자바 중급편</h3>
-            <p class="course-desc">Object·불변 객체·String·Enum·날짜/시간·예외 처리·제네릭·컬렉션 프레임워크(List/Set/Map)와 람다·스트림을 다룹니다.</p>
+            <p class="course-desc">Object·불변 객체·String·Enum·날짜/시간·예외 처리·제네릭·컬렉션 프레임워크(List/Set/Hash/Map/Deque)와 람다·스트림·Optional을 마스터합니다.</p>
             <div class="tag-row">
               <span class="tag">Enum &amp; 불변</span>
-              <span class="tag">예외 처리</span>
-              <span class="tag">제네릭</span>
-              <span class="tag">컬렉션</span>
+              <span class="tag">예외 &amp; 제네릭</span>
+              <span class="tag">컬렉션 &amp; Hash</span>
+              <span class="tag">Stream</span>
             </div>
           </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-disabled" onclick="showSoon('Java 중급편')">곧 오픈 예정</button>
+          <div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>학습 진도</span><span id="javaMidProgText">0 / 13</span></div>
+              <div class="prog-track"><div class="prog-fill" id="javaMidProgBar"></div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-java" id="javaMidResumeBtn" href="https://juim21.github.io/java-intermediate-lecture/">학습 시작하기 →</a>
+            </div>
           </div>
         </article>
 
@@ -772,6 +778,7 @@
 
     applyTheme();
     loadProgress('java_oop_lecture_v1', 13, 'javaProgText', 'javaProgBar', 'javaResumeBtn', 'https://juim21.github.io/java-oop-lecture/');
+    loadProgress('java_intermediate_lecture_v1', 13, 'javaMidProgText', 'javaMidProgBar', 'javaMidResumeBtn', 'https://juim21.github.io/java-intermediate-lecture/');
     loadProgress('spring_core_lecture_v1', 11, 'springProgText', 'springProgBar', 'springResumeBtn', 'https://juim21.github.io/spring-core-lecture/');
     loadProgress('spring_intermediate_lecture_v1', 12, 'springMidProgText', 'springMidProgBar', 'springMidResumeBtn', 'https://juim21.github.io/spring-intermediate-lecture/');
   </script>
