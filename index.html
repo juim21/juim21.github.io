@@ -20,6 +20,9 @@
       --spring: #059669;
       --spring-soft: #ecfdf5;
       --spring-border: #a7f3d0;
+      --ai: #d97706;
+      --ai-soft: #fffbeb;
+      --ai-border: #fde68a;
       --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
       --nav-h: 60px;
     }
@@ -36,6 +39,9 @@
       --spring: #34d399;
       --spring-soft: rgba(16, 185, 129, 0.14);
       --spring-border: rgba(52, 211, 153, 0.35);
+      --ai: #fbbf24;
+      --ai-soft: rgba(245, 158, 11, 0.14);
+      --ai-border: rgba(251, 191, 36, 0.35);
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
     }
 
@@ -201,6 +207,15 @@
       color: var(--java);
       border-color: var(--java-border);
     }
+    .badge-live.ai {
+      background: var(--ai-soft);
+      color: var(--ai);
+      border-color: var(--ai-border);
+    }
+    .course-card.live-ai:hover { transform: translateY(-3px); border-color: var(--ai); }
+    .level-pill.ai { background: var(--ai-soft); color: var(--ai); }
+    .prog-fill.ai { background: var(--ai); }
+    .btn-ai { background: var(--ai); color: #fff; }
     .badge-soon {
       font-size: 10.5px;
       font-weight: 600;
@@ -534,6 +549,17 @@
               </a>
             </div>
           </li>
+          <li class="gnb-item" data-dropdown>
+            <button type="button" class="gnb-trigger" onclick="toggleMenu(this)">
+              🤖 AI <span class="gnb-caret">▼</span>
+            </button>
+            <div class="gnb-dropdown">
+              <a class="gnb-sublink" href="https://juim21.github.io/harness-engineering-lecture/">
+                <div>하네스 엔지니어링<span class="gnb-subdesc">에이전트 · 가드레일 · Hook · 루프</span></div>
+                <span class="badge-live ai">학습 가능</span>
+              </a>
+            </div>
+          </li>
         </ul>
       </div>
       <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="테마 전환">🌙</button>
@@ -725,6 +751,41 @@
       </div>
     </section>
 
+    <!-- AI & Agent Engineering Track -->
+    <section class="track">
+      <div class="track-header">
+        <h2 class="track-title">🤖 AI &amp; 에이전트 엔지니어링 트랙</h2>
+        <span class="track-sub">AI 코딩 에이전트를 실무에 완벽히 통제하는 기술</span>
+      </div>
+      <div class="card-grid">
+        <article class="course-card live-ai">
+          <div>
+            <div class="card-top">
+              <span class="level-pill ai">AI · 실전 필수</span>
+              <span class="badge-live ai">10강 + 스타터 킷</span>
+            </div>
+            <h3>모든 개발자를 위한 하네스 엔지니어링</h3>
+            <p class="course-desc">에이전트 루프 원리, CLAUDE.md 규칙 설계, Skill·서브에이전트·MCP, 인터뷰 PRD·SDD, Hook 가드레일, 프롬프트 캐시 비용 최적화, 멀티에이전트와 팀 운영 전략을 정복합니다.</p>
+            <div class="tag-row">
+              <span class="tag">CLAUDE.md &amp; Skill</span>
+              <span class="tag">PRD &amp; SDD</span>
+              <span class="tag">Hook 가드레일</span>
+              <span class="tag">멀티에이전트</span>
+            </div>
+          </div>
+          <div>
+            <div class="prog-wrap">
+              <div class="prog-label"><span>학습 진도</span><span id="harnessProgText">0 / 12</span></div>
+              <div class="prog-track"><div class="prog-fill ai" id="harnessProgBar"></div></div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-ai" id="harnessResumeBtn" href="https://juim21.github.io/harness-engineering-lecture/">학습 시작하기 →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <footer>
       DevStudy Personal Backend Portal · Built with GitHub Pages
     </footer>
@@ -789,6 +850,7 @@
     loadProgress('java_advanced_lecture_v1', 13, 'javaAdvProgText', 'javaAdvProgBar', 'javaAdvResumeBtn', 'https://juim21.github.io/java-advanced-lecture/');
     loadProgress('spring_core_lecture_v1', 11, 'springProgText', 'springProgBar', 'springResumeBtn', 'https://juim21.github.io/spring-core-lecture/');
     loadProgress('spring_intermediate_lecture_v1', 12, 'springMidProgText', 'springMidProgBar', 'springMidResumeBtn', 'https://juim21.github.io/spring-intermediate-lecture/');
+    loadProgress('harness_engineering_lecture_v1', 12, 'harnessProgText', 'harnessProgBar', 'harnessResumeBtn', 'https://juim21.github.io/harness-engineering-lecture/');
   </script>
 </body>
 </html>
